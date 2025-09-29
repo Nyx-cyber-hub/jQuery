@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About jQuery</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Reset & Global */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Times New Roman', Times, serif;
+      background: url('https://t3.ftcdn.net/jpg/03/55/60/70/360_F_355607062_zYMS8jaz4SfoykpWz5oViRVKL32IabTP.jpg') no-repeat center center/cover;
+      overflow: hidden;
+    }
+
+    .about-box {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 80%;
+      max-width: 600px;
+      color: #000;
+      border: 1px solid rgba(0,0,0,0.1);
+      text-align: justify;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .about-box h1 {
+      color: #000000;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Arrow bullets for <p> */
+    .about-box p {
+      position: relative;
+      padding-left: 30px; /* space for arrow */
+      margin-bottom: 15px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .about-box p::before {
+      content: "\27A4"; /* arrow ➤ */
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #000000;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    /* Back button */
+.about-box .button-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.about-box button {
+  display: inline-block;
+  padding: 10px 12px; /* normal height, hindi manipis */
+  width: auto; /* sakto lang sa text */
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #1e88e5, #1565c0);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.about-box button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #1565c0, #1e88e5);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="about-box">
+    <h1>About jQuery</h1>
+    <p>A fast, small, and feature-rich JavaScript library. It simplifies HTML document traversal, event handling, animation, and Ajax.</p>
+    <p>A JavaScript library that simplifies writing JavaScript code.</p>
+    <p>Allows developers to easily manipulate HTML elements on a web page.</p>
+    <p>Makes handling user events like clicks and hovers very simple.</p>
+    <p>Provides easy methods to send and receive data from a server without reloading the page using AJAX.</p>
+    <p>Includes built-in animations and effects to make web pages more interactive.</p>
+    <div class="button-container">
+      <button onclick="window.location.href='landing.html'">Back</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,619 @@
+/* 🌈 Global Styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000000;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background 0.5s ease-in-out;
+}
+
+/* 🌆 Backgrounds per Page */
+.register-page {
+  background-image: url('https://t3.ftcdn.net/jpg/03/55/60/70/360_F_355607062_zYMS8jaz4SfoykpWz5oViRVKL32IabTP.jpg');
+}
+
+.login-page {
+  background-image: url('https://t3.ftcdn.net/jpg/03/55/60/70/360_F_355607062_zYMS8jaz4SfoykpWz5oViRVKL32IabTP.jpg');
+}
+
+.landing-page {
+  background-image: url('https://t3.ftcdn.net/jpg/03/55/60/70/360_F_355607062_zYMS8jaz4SfoykpWz5oViRVKL32IabTP.jpg');
+}
+
+/* 📦 Form Containers */
+.form-container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.form-container h2 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* ✏️ Inputs */
+input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #333;
+  font-size: 15px;
+}
+
+input:focus {
+  box-shadow: 0 0 8px rgba(0, 140, 255, 0.6);
+}
+
+/* 🔘 Buttons */
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* 🟢 Register Button */
+.register-page button {
+  background: linear-gradient(135deg, #00c853, #43a047);
+}
+
+.register-page button:hover {
+  background: linear-gradient(135deg, #43a047, #00c853);
+}
+
+/* 🌟 Main Container */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  margin-top: 60px; /* space below navbar */
+  width: 100%;
+  padding-bottom: 150px; /* prevent footer overlap */
+}
+
+/* Welcome Box - Large Top Box */
+.welcome-box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 60px 50px;
+  max-width: 1000px;
+  width: 90%;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+  border: 1px solid rgba(0,0,0,0.1);
+  color: #000;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Container for About & Example Boxes */
+.bottom-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* space between left and right box */
+  width: 90%;
+  max-width: 1000px;
+}
+
+/* Info Boxes - About & Example */
+.info-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 15px;
+  padding: 25px 20px;
+  width: 48%; /* each box almost half width */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  border: 1px solid rgba(0,0,0,0.1);
+  color: #000;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.info-box:hover {
+  transform: scale(1.03);
+  background: rgba(255,255,255,0.2);
+}
+
+.info-box h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: center; /* <-- dito nagiging center */
+}
+
+/* 🔘 Logout Button - Bottom Right Fixed */
+.logout-btn {
+  position: fixed;
+  bottom: 50px; /* 50px above the footer */
+  right: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px;
+  color: #6b6b6b;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  z-index: 1001;
+  width: auto;
+  min-width: unset;
+}
+
+/* hover effect */
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  color: #000;
+}
+
+/* 🧭 Header on Landing */
+header {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+/* 🔵 Login Button */
+.login-page button {
+  background: linear-gradient(135deg, #1e88e5, #1565c0);
+  color: #fff;
+  border: none;
+  box-shadow: 0 3px 10px rgba(21, 101, 192, 0.3);
+}
+
+.login-page button:hover {
+  background: linear-gradient(135deg, #1565c0, #1e88e5);
+  transform: scale(1.05);
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 💙 Title sa Login Page */
+.login-page .form-container h2,
+.login-page h2,
+.login-page h3 {
+  color: #3498db; /* light blue */
+  text-shadow: 0 2px 6px rgba(52, 152, 219, 0.5);
+}
+
+/* 💚 Title sa Register Page */
+.register-page .form-container h2,
+.register-page h2,
+.register-page h3 {
+  color: #2ecc71; /* soft green */
+  text-shadow: 0 2px 6px rgba(46, 204, 113, 0.5);
+}
+
+/* 🧷 Password Rules Style */
+.password-rules {
+  color: #f1f1f1;
+  font-size: 12px;
+  text-align: left;
+  margin-top: -5px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 8px;
+  border-radius: 6px;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+}
+
+/* Initially hidden */
+.hidden {
+  display: none;
+}
+
+/* ❌ Invalid highlight */
+input.invalid {
+  border: 2px solid #ff4d4d;
+  background: rgba(255, 0, 0, 0.05);
+}
+
+/* ✅ Valid highlight */
+input.valid {
+  border: 2px solid #00e676;
+  background: rgba(0, 255, 0, 0.05);
+}
+
+/* 🟢 Register Page — Green to Blue */
+.register-page .form-container a {
+  color: #4caf50; /* Green text */
+  text-decoration: underline;
+  font-weight: 600;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.register-page .form-container a:hover {
+  color: #2196f3; /* Blue on hover */
+  text-decoration-color: #2196f3;
+}
+
+/* 🔵 Login Page — Blue to Green */
+.login-page .form-container a {
+  color: #2196f3; /* Blue text */
+  text-decoration: underline;
+  font-weight: 600;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.login-page .form-container a:hover {
+  color: #4caf50; /* Green on hover */
+  text-decoration-color: #4caf50;
+}
+
+.suggestions {
+  margin-top: 5px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  padding: 5px;
+  display: none;
+}
+
+.suggestions span {
+  display: block;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: #333;
+  font-size: 14px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.suggestions span:hover {
+  background: rgba(100, 181, 246, 0.3);
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 15px 20px;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar .title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white; /* fallback for "Hub" text */
+}
+
+/* Gradient color for "jQuery" */
+.navbar .title .jquery-text {
+  background: linear-gradient(to right, #0181e9 0%, #00e170 100%);
+  background-clip: text;       /* standard property */
+  -webkit-background-clip: text;  /* Safari/Webkit */
+  color: transparent;          /* fallback */
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 5px rgba(255,255,255,0.5),
+               0 0 10px rgba(255,255,255,0.3),
+               0 0 15px rgba(255,255,255,0.2);
+}
+
+/* Add spacing below navbar so form doesn't overlap */
+body.register-page .form-container {
+  margin-top: 100px;
+}
+
+/* Add space below the register form */
+body.register-page .form-container {
+  margin-bottom: 50px; /* adjust as needed */
+}
+
+/* Landing Page Header Gradient Text */
+.landing-header .site-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white; /* fallback for "Hub" */
+  text-align: center;
+}
+
+/* Gradient color for "JQuery" */
+.landing-header .site-title .jquery-text {
+  background: linear-gradient(to right, #0181e9 0%, #00e170 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 5px rgba(255,255,255,0.5),
+               0 0 10px rgba(255,255,255,0.3),
+               0 0 15px rgba(255,255,255,0.2); /* glassy glow effect */
+}
+
+/* Profile container sa navbar */
+.landing-navbar .profile-container {
+  position: relative;
+  display: flex;
+  align-items: center; /* vertical center */
+}
+
+/* Profile icon */
+.profile-container .profile-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #000;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* vertical + horizontal center */
+}
+
+/* Head of person */
+.profile-icon .head {
+  width: 12px;
+  height: 12px;
+  background-color: #fff; /* white inside circle */
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+}
+
+/* Body of person */
+.profile-icon .body {
+  width: 14px;
+  height: 14px;
+  background-color: #fff;
+  border-radius: 7px / 4px;
+  position: absolute;
+  bottom: 4px;
+}
+
+/* Dropdown info */
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  top: 40px; /* below the circle */
+  right: 0;
+  background: rgba(255,255,255,0.95);
+  color: #000;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  min-width: 160px;
+  z-index: 101;
+}
+
+.profile-dropdown p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+}
+
+/* Add black outline for gradient text */
+.navbar .title .jquery-text,
+.landing-header .site-title .jquery-text {
+    -webkit-text-stroke: 0.8px black; /* manipis na black outline */
+    -webkit-text-fill-color: transparent; /* para makita ang gradient */
+    color: transparent; /* fallback */
+    text-shadow: none; /* tanggalin ang extra shadow para hindi lumakas ang black */
+}
+
+/* Landing Page Navbar */
+.landing-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.jquery-logo {
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+}
+
+.jquery-text {
+  background: linear-gradient(to right, #0181e9 0%, #00e170 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.6px black; /* thin black outline */
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+
+/* Profile Icon */
+.profile-container {
+  position: relative;
+}
+
+.profile-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #000;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-icon .head {
+  width: 12px;
+  height: 12px;
+  background-color: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+}
+
+.profile-icon .body {
+  width: 14px;
+  height: 14px;
+  background-color: #fff;
+  border-radius: 7px / 4px;
+  position: absolute;
+  bottom: 4px;
+}
+
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: rgba(255,255,255,0.95);
+  color: #000;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  min-width: 160px;
+  z-index: 101;
+}
+
+.profile-container:hover .profile-dropdown {
+  display: block;
+}
+
+/* Welcome Box */
+.welcome-box {
+  margin-top: 100px; /* below navbar */
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  color: #000;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Main title */
+.welcome-box h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+/* Small subtitle */
+.welcome-subtext {
+  font-size: 14px;
+  margin-top: 10px;
+  color: #222;
+  line-height: 1.4;
+}
+
+/* Footer */
+.landing-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0,0,0,0.1);
+  text-align: center;
+  font-size: 0.9rem;
+  color: #000;
+  z-index: 999;
+  font-weight: 500;
+}
+
+.landing-footer .jquery-text {
+  background: linear-gradient(to right, #0181e9 0%, #00e170 100%);
+  -webkit-background-clip: text; /* Chrome, Safari */
+  -webkit-text-fill-color: transparent; /* Chrome, Safari */
+  color: #0181e9; /* fallback sa Firefox at Edge */
+  font-weight: bold;
+  text-shadow: 0 0 2px rgba(0,0,0,0.3); /* optional, para konting outline effect */
+}
+
+.profile-dropdown {
+  display: none; /* default hidden */
+}
+
+.profile-dropdown.show {
+  display: block; /* lalabas kapag may .show */
+}
+

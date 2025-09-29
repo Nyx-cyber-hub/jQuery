@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Landing | Nichole's Project Site</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body class="landing-page">
+
+  <!-- Landing Page Navbar -->
+  <header class="landing-navbar">
+    <div class="navbar-left">
+      <span class="jquery-text">jQuery | Hub</span>
+    </div>
+
+    <div class="navbar-right profile-container">
+      <div class="profile-icon">
+        <div class="head"></div>
+        <div class="body"></div>
+      </div>
+      <div class="profile-dropdown">
+        <p id="profileUsername">Username</p>
+        <p id="profileEmail">Email</p>
+      </div>
+    </div>
+  </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Welcome Box -->
+      <div class="welcome-box">
+        <h2 id="welcomeMessage">Welcome!</h2>
+        <p class="welcome-subtext">
+          Curious about jQuery? Just tap the buttons below to explore whether you want to learn about its features or advantages.
+        </p>
+      </div>
+
+  <!-- About and Advantage Boxes Side by Side -->
+  <div class="bottom-boxes">
+
+    <!-- About Box -->
+    <div class="info-box" onclick="window.location.href='j_about.html'">
+      <h3>About jQuery</h3>
+    </div>
+
+    <!-- Advantage Box -->
+    <div class="info-box" onclick="window.location.href='j_advantage.html'">
+      <h3>Advantage of jQuery</h3>
+    </div>
+  </div>
+</main>
+
+  <!-- Logout Button (Fixed at bottom-right) -->
+  <button class="logout-btn">Logout</button>
+
+  <!-- Landing Page Footer -->
+  <footer class="landing-footer">
+    © 2025 jQuery | Hub. All rights reserved.
+  </footer>
+
+<!-- Script -->
+<script>
+$(document).ready(function() {
+  const loggedUser = localStorage.getItem("loggedInUser");
+  const userList = JSON.parse(localStorage.getItem("userList")) || [];
+
+  // Redirect to login if no user
+  if (!loggedUser) {
+    window.location.href = "index.html";
+  } else {
+    const currentUser = userList.find(u => u.username === loggedUser);
+    if (currentUser) {
+      const firstName = currentUser.fullname.split(" ")[0];
+      // Set welcome message dynamically
+      $("#welcomeMessage").text(`Welcome, ${firstName}!`);
+      $("#profileUsername").text(`Username: ${currentUser.username}`);
+      $("#profileEmail").text(`Email: ${currentUser.email}`);
+    }
+  }
+
+  const $profileContainer = $(".profile-container");
+  const $dropdown = $profileContainer.find(".profile-dropdown");
+
+  // Toggle dropdown on profile icon click
+  $profileContainer.find(".profile-icon").click(function(e) {
+    e.stopPropagation();
+    $dropdown.toggleClass("show"); // toggle visibility class
+  });
+
+  // Click outside closes dropdown
+  $(document).click(function() {
+    $dropdown.removeClass("show");
+  });
+
+  // Logout buttons
+  $(".logout-btn, #logoutDropdownBtn").click(function() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | Nichole's Project Site</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+</head>
+
+<body class="register-page">
+
+  <!-- Navbar -->
+ <nav class="navbar">
+    <div class="title">
+      <span class="jquery-text">jQuery | Hub</span> 
+    </div>
+  </nav>
+
+  <div class="form-container register-page">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      
+      <input type="text" name="username" id="username" placeholder="Username" required>
+      <!-- Username Suggestions Div -->
+      <div id="usernameSuggestions" class="suggestions"></div>
+      
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" id="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
+
+      <!-- password rules hidden by default -->
+      <small id="passwordRules" class="password-rules hidden">
+        Password must be at least 8 characters long and include: 
+        <br>• one uppercase letter 
+        <br>• one number 
+        <br>• one special character
+      </small>
+
+      <button type="submit">Register</button>
+      <p>Already have an account? <a href="index.html">Login</a></p>
+    </form>
+  </div>
+
+<script>
+$(document).ready(function () {
+  const passwordInput = $("input[name='password']");
+  const confirmInput = $("input[name='confirm_password']");
+  const rulesBox = $(".password-rules");
+
+  /* 🧠 Username Auto-Suggestion Feature */
+  $("#fullname").on("input", function () {
+    const fullName = $(this).val().trim().toLowerCase();
+    const suggestionsBox = $("#usernameSuggestions");
+    suggestionsBox.empty();
+
+    if (fullName.length > 0) {
+      const parts = fullName.split(" ");
+      const first = parts[0];
+      const second = parts[1] || "";
+      const rand = Math.floor(Math.random() * 100);
+
+      const suggestions = [
+        `${first}.${second}`,
+        `${first}${second.charAt(0)}`,
+        `${first}_${second}${rand}`,
+        `${first}${rand}`,
+        `${first}.${second.charAt(0)}${rand}`
+      ];
+
+      suggestions.forEach(name => {
+        suggestionsBox.append(`<span>${name}</span>`);
+      });
+      suggestionsBox.show();
+    } else {
+      suggestionsBox.hide();
+    }
+  });
+
+  // When user clicks a username suggestion
+  $(document).on("click", ".suggestions span", function () {
+    $("#username").val($(this).text());
+    $("#usernameSuggestions").hide();
+  });
+
+  /* 🔒 Password Rule Checking */
+  function checkPasswordRules(pw) {
+    const errors = [];
+    if (pw.length < 8) errors.push("• At least 8 characters long");
+    if (!/[A-Z]/.test(pw)) errors.push("• At least one uppercase letter");
+    if (!/[0-9]/.test(pw)) errors.push("• At least one number");
+    if (!/[!@#$%^&*(),.?\":{}|<>]/.test(pw)) errors.push("• At least one special character");
+    return errors;
+  }
+
+  // Real-time password checking
+  passwordInput.on("input", function () {
+    const pw = $(this).val();
+    const errors = checkPasswordRules(pw);
+
+    if (errors.length > 0) {
+      rulesBox.html("<b>Password must include:</b><br>" + errors.join("<br>"));
+      rulesBox.removeClass("hidden");
+      $(this).addClass("invalid").removeClass("valid");
+    } else {
+      rulesBox.addClass("hidden");
+      $(this).removeClass("invalid").addClass("valid");
+    }
+  });
+
+  // Confirm password live check
+  confirmInput.on("input", function () {
+    if ($(this).val() !== passwordInput.val()) {
+      $(this).addClass("invalid").removeClass("valid");
+    } else {
+      $(this).removeClass("invalid").addClass("valid");
+    }
+  });
+
+  /* 🧾 jQuery Validation + Registration Logic */
+  $("#registerForm").validate({
+    rules: {
+      fullname: { required: true },
+      username: { required: true },
+      email: { required: true, email: true },
+      password: { required: true },
+      confirm_password: { required: true, equalTo: "[name='password']" }
+    },
+    messages: {
+      fullname: "Please enter your full name",
+      username: "Please choose a username",
+      email: "Please enter a valid email",
+      password: "Please enter a valid password",
+      confirm_password: "Passwords must match"
+    },
+    submitHandler: function () {
+      const pw = passwordInput.val();
+      const errors = checkPasswordRules(pw);
+
+      if (errors.length > 0) {
+        rulesBox.html("<b>Password must include:</b><br>" + errors.join("<br>"));
+        rulesBox.removeClass("hidden");
+        alert("⚠️ Please fix your password requirements before registering!");
+        return;
+      }
+
+      const user = {
+        fullname: $("input[name='fullname']").val(),
+        username: $("input[name='username']").val(),
+        email: $("input[name='email']").val(),
+        password: pw
+      };
+
+      let userList = JSON.parse(localStorage.getItem("userList")) || [];
+      const existing = userList.find(u => u.username === user.username);
+      if (existing) {
+        alert("❌ Username already exists! Please choose another.");
+        return;
+      }
+
+      userList.push(user);
+      localStorage.setItem("userList", JSON.stringify(userList));
+      localStorage.setItem("loggedInUser", user.username);
+      alert("✅ Registration successful!");
+      window.location.href = "landing.html";
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+
